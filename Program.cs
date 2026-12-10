@@ -32,6 +32,10 @@ namespace HelpdeskRequestsApp
 
         public static bool CloseNextRequest(List<HelpdeskRequest> requests)
         {
+            foreach (HelpdeskRequest item in requests)
+            {
+                if (item.Status == "Open") { item.Status = "Closed"; return true; }
+            }
             return false;
         }
 
