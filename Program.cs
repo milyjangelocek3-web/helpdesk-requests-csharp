@@ -16,6 +16,16 @@ namespace HelpdeskRequestsApp
     {
         public static HelpdeskRequest RegisterRequest(List<HelpdeskRequest> requests, string title, string category, string priority)
         {
+            if (requests == null)
+            {
+                throw new ArgumentNullException("requests");
+            }
+
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                throw new ArgumentException("Пустое описание заявки.");
+            }
+
             int maxId = 0;
             foreach (HelpdeskRequest item in requests)
             {
