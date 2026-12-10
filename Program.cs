@@ -14,6 +14,7 @@ namespace HelpdeskRequestsApp
 
     class Program
     {
+        // Создаёт и добавляет новую заявку со статусом Open
         public static HelpdeskRequest RegisterRequest(List<HelpdeskRequest> requests, string title, string category, string priority)
         {
             if (requests == null)
@@ -26,6 +27,7 @@ namespace HelpdeskRequestsApp
                 throw new ArgumentException("Пустое описание заявки.");
             }
 
+            // Ищем максимальный Id среди заявок
             int maxId = 0;
             foreach (HelpdeskRequest item in requests)
             {
