@@ -32,6 +32,7 @@ namespace HelpdeskRequestsApp
 
         public static bool CloseNextRequest(List<HelpdeskRequest> requests)
         {
+            if (requests == null) { throw new ArgumentNullException("requests"); }
             foreach (HelpdeskRequest item in requests)
             {
                 if (item.Status == "Open" && item.Priority == "high") { item.Status = "Closed"; return true; }
