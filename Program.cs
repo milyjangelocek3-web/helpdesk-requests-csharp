@@ -16,7 +16,15 @@ namespace HelpdeskRequestsApp
     {
         public static HelpdeskRequest RegisterRequest(List<HelpdeskRequest> requests, string title, string category, string priority)
         {
-            return null;
+            HelpdeskRequest request = new HelpdeskRequest();
+            request.Id = requests.Count + 1;
+            request.Title = title;
+            request.Category = category;
+            request.Priority = priority;
+            request.Status = "Open";
+
+            requests.Add(request);
+            return request;
         }
 
         static void Main(string[] args)
