@@ -14,6 +14,11 @@ namespace HelpdeskRequestsApp
 
     class Program
     {
+        public static HelpdeskRequest RegisterRequest(List<HelpdeskRequest> requests, string title, string category, string priority)
+        {
+            return null;
+        }
+
         static void Main(string[] args)
         {
             List<HelpdeskRequest> requests = new List<HelpdeskRequest>();
