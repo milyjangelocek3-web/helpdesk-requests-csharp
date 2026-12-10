@@ -30,6 +30,7 @@ namespace HelpdeskRequestsApp
             return request;
         }
 
+        // Закрывает следующую открытую заявку (сначала high)
         public static bool CloseNextRequest(List<HelpdeskRequest> requests)
         {
             if (requests == null) { throw new ArgumentNullException("requests"); }
