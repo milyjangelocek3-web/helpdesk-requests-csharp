@@ -16,11 +16,20 @@ namespace HelpdeskRequestsApp
     {
         public static HelpdeskRequest RegisterRequest(List<HelpdeskRequest> requests, string title, string category, string priority)
         {
+            int maxId = 0;
+            foreach (HelpdeskRequest item in requests)
+            {
+                if (item.Id > maxId)
+                {
+                    maxId = item.Id;
+                }
+            }
+
             HelpdeskRequest request = new HelpdeskRequest();
-            request.Id = requests.Count + 1;
-            request.Title = title;
-            request.Category = category;
-            request.Priority = priority;
+            request.Id = maxId + 1;
+            request.Title = title.Trim();
+            request.Category = category.Trim().ToLower();
+            request.Priority = priority.Trim().ToLower();
             request.Status = "Open";
 
             requests.Add(request);
