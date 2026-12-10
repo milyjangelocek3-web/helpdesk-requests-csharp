@@ -14,38 +14,25 @@ namespace HelpdeskRequestsApp
 
     class Program
     {
-        // Создаёт и добавляет новую заявку со статусом Open
         public static HelpdeskRequest RegisterRequest(List<HelpdeskRequest> requests, string title, string category, string priority)
         {
-            if (requests == null)
-            {
-                throw new ArgumentNullException("requests");
-            }
-
-            if (string.IsNullOrWhiteSpace(title))
-            {
-                throw new ArgumentException("Пустое описание заявки.");
-            }
-
-            // Ищем максимальный Id среди заявок
+            if (requests == null) { throw new ArgumentNullException("requests"); }
+            if (string.IsNullOrWhiteSpace(title)) { throw new ArgumentException("Пустое описание заявки."); }
             int maxId = 0;
-            foreach (HelpdeskRequest item in requests)
-            {
-                if (item.Id > maxId)
-                {
-                    maxId = item.Id;
-                }
-            }
-
+            foreach (HelpdeskRequest item in requests) { if (item.Id > maxId) { maxId = item.Id; } }
             HelpdeskRequest request = new HelpdeskRequest();
             request.Id = maxId + 1;
             request.Title = title.Trim();
             request.Category = category.Trim().ToLower();
             request.Priority = priority.Trim().ToLower();
             request.Status = "Open";
-
             requests.Add(request);
             return request;
+        }
+
+        public static bool CloseNextRequest(List<HelpdeskRequest> requests)
+        {
+            return false;
         }
 
         static void Main(string[] args)
