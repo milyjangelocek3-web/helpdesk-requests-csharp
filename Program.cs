@@ -52,6 +52,4 @@ namespace HelpdeskRequestsApp
         }
     }
 }
-// CONFLICT_MASTER
-// CONFLICT_BRANCH
-// STATUS: master version
+// STATUS: master & branch resolved
