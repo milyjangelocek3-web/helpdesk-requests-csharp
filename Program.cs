@@ -48,7 +48,7 @@ namespace HelpdeskRequestsApp
         static void Main(string[] args)
         {
             List<HelpdeskRequest> requests = new List<HelpdeskRequest>();
-            Console.WriteLine("Система обработки заявок службы поддержки запущена.");
+            Console.WriteLine("Служба технической поддержки: запуск обработки заявок.");
         }
     }
 }
